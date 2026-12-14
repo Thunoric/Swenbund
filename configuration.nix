@@ -4,6 +4,9 @@
 
 { config, pkgs, ... }:
 
+let
+	tvUser = "tvbox"; # Change "tvbox" to what you wish the user to be
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -49,10 +52,11 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."tvbox" = {
+  users.users.${tvUser} = {
     isNormalUser = true;
     description = "TVBox";
     extraGroups = [ "networkmanager" "wheel" ];
+    initialPassword = "changeme";
     packages = with pkgs; [];
   };
 
@@ -71,7 +75,7 @@
   	enable = true;
   	settings = {
     	 initial_session = {
-      	  user = "tvbox";
+      	  user = tvUser;
       	  command = "dbus-run-session ${pkgs.kdePackages.plasma-bigscreen}/bin/plasma-bigscreen-wayland";
     	};
     	default_session = {
